@@ -1,11 +1,24 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { UsuarioController } from './usuario/usuario.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { User } from './usuario/entities/user.entity';
+import { UserModule } from './usuario/user.module';
 
 @Module({
-  imports: [],
-  controllers: [AppController, UsuarioController],
-  providers: [AppService],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'mysql',
+      host: 'localhost',
+      port: 3306,
+      username: 'root',
+      password: 'root',
+      database: 'db_barber',
+      entities: [User],
+      synchronize: true,
+      // logging: true,
+    }),
+    UserModule,
+  ],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
